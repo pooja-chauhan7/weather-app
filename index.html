@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="SkyCast - Modern weather dashboard with real-time weather updates and forecasts.">
+
+    <meta name="theme-color" content="#101326">
+
+    <title>SkyCast | Weather Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+
+                <h2>SkyCast<span>.</span></h2>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MENU</p>
+
+                <a href="#" class="menu-link active">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>Weather</span>
+                </a>
+
+                <a href="#hourly-section" class="menu-link">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Hourly Forecast</span>
+                </a>
+
+                <a href="#weekly-section" class="menu-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>7 Days Forecast</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-weather-card">
+                    <i class="fa-solid fa-cloud-moon"></i>
+
+                    <h4>Stay Prepared</h4>
+
+                    <p>Check the weather before planning your day.</p>
+                </div>
+
+                <div class="sidebar-footer">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Weather Around You</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div class="welcome-text">
+                    <p>WEATHER DASHBOARD</p>
+                    <h1>Good Afternoon!</h1>
+                </div>
+
+                <div class="header-actions">
+
+                    <button class="location-btn" id="location-btn">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span>My Location</span>
+                    </button>
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                        id="city-input"
+                        placeholder="Search city, country..."
+                        autocomplete="off">
+
+                    <button id="search-btn">Search</button>
+
+                </div>
+
+                <p class="search-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Search for any city to explore its weather.
+                </p>
+
+            </section>
+
+            <!-- WEATHER CONTENT -->
+            <section class="weather-grid">
+
+                <!-- CURRENT WEATHER -->
+                <div class="current-weather-card">
+
+                    <div class="weather-card-top">
+
+                        <div>
+                            <span class="card-label">CURRENT WEATHER</span>
+
+                            <h2 id="city-name">Loading...</h2>
+
+                            <p id="current-date">--</p>
+                        </div>
+
+                        <div class="weather-status" id="weather-status">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                            <span>--</span>
+                        </div>
+
+                    </div>
+
+                    <div class="temperature-container">
+
+                        <div class="temperature" id="temperature">
+                            --°
+                        </div>
+
+                        <div class="weather-main-icon" id="weather-icon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+
+                    </div>
+
+                    <p class="weather-description" id="weather-description">
+                        Weather information will appear here.
+                    </p>
+
+                    <div class="temperature-details">
+
+                        <div class="temp-detail">
+                            <i class="fa-solid fa-temperature-half"></i>
+
+                            <div>
+                                <span>Feels Like</span>
+                                <h4 id="feels-like">--°</h4>
+                            </div>
+                        </div>
+
+                        <div class="temp-detail">
+                            <i class="fa-solid fa-droplet"></i>
+
+                            <div>
+                                <span>Humidity</span>
+                                <h4 id="humidity">--%</h4>
+                            </div>
+                        </div>
+
+                        <div class="temp-detail">
+                            <i class="fa-solid fa-wind"></i>
+
+                            <div>
+                                <span>Wind Speed</span>
+                                <h4 id="wind-speed">-- km/h</h4>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUN INFORMATION -->
+                <div class="sun-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="card-label">SUN INFORMATION</span>
+                            <h3>Sunrise & Sunset</h3>
+                        </div>
+
+                        <i class="fa-solid fa-sun heading-icon"></i>
+                    </div>
+
+                    <div class="sun-info">
+
+                        <div class="sun-item">
+
+                            <div class="sun-icon sunrise">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+
+                            <div>
+                                <span>Sunrise</span>
+                                <h3 id="sunrise">--:--</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="sun-item">
+
+                            <div class="sun-icon sunset">
+                                <i class="fa-solid fa-moon"></i>
+                            </div>
+
+                            <div>
+                                <span>Sunset</span>
+                                <h3 id="sunset">--:--</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- HOURLY FORECAST -->
+            <section class="forecast-section" id="hourly-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="card-label">TODAY'S WEATHER</span>
+                        <h2>Hourly Forecast</h2>
+                    </div>
+
+                    <span class="forecast-badge">
+                        <i class="fa-solid fa-clock"></i>
+                        Next 24 Hours
+                    </span>
+
+                </div>
+
+                <div class="hourly-container" id="hourly-container">
+
+                    <!-- JavaScript will add hourly forecast cards -->
+
+                </div>
+
+            </section>
+
+            <!-- WEEKLY FORECAST -->
+            <section class="forecast-section" id="weekly-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="card-label">PLAN YOUR WEEK</span>
+                        <h2>7 Days Forecast</h2>
+                    </div>
+
+                    <span class="forecast-badge">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Weekly Overview
+                    </span>
+
+                </div>
+
+                <div class="weekly-container" id="weekly-container">
+
+                    <!-- JavaScript will add weekly forecast cards -->
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <p>
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    SkyCast Weather Dashboard
+                </p>
+
+                <span>Made with care | Powered by Open-Meteo</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="style.js"></script>
+
+</body>
+
+</html>
